@@ -4,6 +4,22 @@ A JVM-free **TLA+ model checker (SANY + TLC)** and **Swift formal verifier**, wr
 
 Inspired by [`tla-ts`](https://github.com/aidenybai/tla-ts), `tla-swift` runs both native `.tla` + `.cfg` specifications and `.swift` state machines through the same TLA+ engine — supporting relational `Init`/`Next` solving, standard TLA+ modules, BFS shortest-counterexample safety checking, and **Tarjan SCC liveness & fairness (`WF_`/`SF_`, `<>`, `[]<>`, `<>[]`, `~>`)**.
 
+## Installation (Swift Package Manager)
+
+Add `tla-swift` to your `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/SwiftyJunnos/tla-swift.git", from: "0.1.0"),
+]
+```
+
+Available products:
+- `TLACore` — TLA+ value model, relational `Init`/`Next` solver, BFS safety & Tarjan SCC liveness/fairness engine (zero external dependencies)
+- `TLASANY` — TLA+ lexer, indentation-aware parser, and `.cfg` parser
+- `SwiftFrontend` — `SwiftSyntax`-based `.swift` → TLA+ frontend
+- `tla-swift` — CLI executable
+
 ## Quick Start
 
 Run native TLA+ specifications (auto-discovers sibling `.cfg`, or pass `--cfg`):
